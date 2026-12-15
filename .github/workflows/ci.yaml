@@ -39,8 +39,8 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          # This is the builder role, created by terraform. `terraform/envs/eng/build` `builder_role`
-          role-to-assume: arn:aws:iam::905418421134:role/github-actions
+          # This is the builder role, created by terraform. `terraform/envs/eng/build` `github_push_roles`
+          role-to-assume: arn:aws:iam::905418421134:role/github-actions-grpcmcp
           aws-region: us-east-1
 
       - name: Login to Amazon ECR
