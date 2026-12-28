@@ -37,6 +37,7 @@ jobs:
         uses: namespacelabs/nscloud-setup-buildx-action@v0
 
       - name: Configure AWS credentials
+        if: github.ref == 'refs/heads/master'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           # This is the builder role, created by terraform. `terraform/envs/eng/build` `github_push_roles`
@@ -44,10 +45,13 @@ jobs:
           aws-region: us-east-1
 
       - name: Login to Amazon ECR
+        if: github.ref == 'refs/heads/master'
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
       # We don't use the build-push action, because our tests run using temporary containers, and we need to pass in the docker socket.
       - name: Build and push
+        env:
+          PUSH: ${{ github.ref == 'refs/heads/master' }}
         run: |
-          docker build --push -t 905418421134.dkr.ecr.us-east-1.amazonaws.com/grpcmcp:${{ github.sha }} .
+          docker build "--push=${PUSH}" -t 905418421134.dkr.ecr.us-east-1.amazonaws.com/grpcmcp:${{ github.sha }} .
